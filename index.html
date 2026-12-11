@@ -776,13 +776,14 @@
     authFirstName.addEventListener("input", () => sanitizeCyrillicName(authFirstName));
     authLastName.addEventListener("input", () => sanitizeCyrillicName(authLastName));
 
-   function escapeHtml(str) {
+    function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
     function normalizeUserId(firstName, lastName) {
       const cleanPart = (s) => s.trim().toLowerCase().replace(/\s+/g, "_").replace(/[^a-zа-я0-9_]/g, "");
       const f = cleanPart(firstName);
